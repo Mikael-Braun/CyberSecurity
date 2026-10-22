@@ -32,7 +32,7 @@ This repository holds writeups and tooling from various challenge platforms and 
 ## Included Platforms  
 
 - **HackThisSite**: Basic & Realistic missions  
-- **PicoCTF** : CTF challenge writeups  
+- **CyLab** : CTF challenge writeups  
 - **Crackmes** : Binary analysis & Reverse engineering  
 - **CryptoHack** : Elliptic Curves, Modular Arithmetic, Symmetric/Asymmetric Cryptography
 - **BreachInTheCloud** : Cloud Security (Red Team)
@@ -82,7 +82,6 @@ Each platform folder should include:
 This repository is for educational purposes only.
 Do not use techniques from these writeups against systems you don’t own or don’t have explicit permission to test. Unauthorized 
 access is illegal and unethical. You are responsible for how you use this material.
-
 
 ## Security Recommendations
 
