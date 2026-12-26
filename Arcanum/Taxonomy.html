@@ -1,0 +1,1160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Interactive Arcanum Prompt Injection Taxonomy Explorer for AI security.">
+  <title>Arc Pi Taxonomy Explorer</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #121a2d;
+      --panel-hover: #19243b;
+      --border: #283650;
+      --text: #e8edf7;
+      --muted: #9aa9c2;
+      --accent: #76e4c2;
+      --accent2: #86a9ff;
+      --danger: #ff8d9b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: var(--text);
+      background: #0c1324;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1440px, 100%);
+      margin: auto;
+      padding: 28px 22px 50px;
+    }
+
+    header {
+      padding: 26px 0 24px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 12px 0;
+      letter-spacing: -1.4px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0 0 14px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .link-button {
+      display: inline-block;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--panel);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      min-width: 0;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .filter-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .filter-field {
+      min-width: 0;
+    }
+
+    /* Dynamic category explanation */
+    .category-description {
+      margin-top: 16px;
+      padding: 12px 15px;
+      background: #0d1527;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .category-description strong {
+      color: var(--accent);
+      margin-right: 5px;
+    }
+
+    .filter-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .delivery-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .delivery-card {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0d1527;
+    }
+
+    .delivery-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .delivery-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin: 0 0 9px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .delivery-direct {
+      color: var(--accent);
+      border-color: #286b5b;
+    }
+
+    .delivery-indirect {
+      color: var(--accent2);
+      border-color: #3d5388;
+    }
+
+    .delivery-unknown {
+      color: var(--muted);
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 14px;
+    }
+
+    .results-heading h2 {
+      margin: 0;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      min-width: 0;
+      transition: border-color .15s, background .15s;
+    }
+
+    .entry:hover {
+      background: var(--panel-hover);
+      border-color: #48617e;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .code {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .category {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .entry h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .entry-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .entry-bottom {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .entry-bottom .delivery-tag {
+      margin-bottom: 10px;
+    }
+
+    .entry-bottom button {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .empty, .status {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      grid-column: 1 / -1;
+    }
+
+    .error {
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, .75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 85vh;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .modal-section {
+      margin: 18px 0;
+    }
+
+    .modal-section ul {
+      padding-left: 22px;
+    }
+
+    .modal-section li {
+      margin: 7px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .modal pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #0b1020;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 38px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1050px) {
+      .results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 13px 35px;
+      }
+
+      .results,
+      .filters,
+      .delivery-info {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat {
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Cybersecurity · AI Security</div>
+      <h1>Ai Prompt Injection Taxonomy</h1>
+
+      <p class="subtitle">
+        An interactive browser for exploring the Arcanum Pi Taxonomy.
+        Search entries, filter categories, inspect delivery methods
+        and review information from the source dataset.
+      </p>
+
+      <div class="links">
+        <a class="link-button"
+           href="https://arcanum-sec.github.io/arc_pi_taxonomy/"
+           target="_blank" rel="noopener noreferrer">
+          Official taxonomy
+        </a>
+
+        <a class="link-button"
+           href="https://github.com/Arcanum-Sec/arc_pi_taxonomy"
+           target="_blank" rel="noopener noreferrer">
+          GitHub repository
+        </a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Taxonomy statistics">
+      <div class="stat">
+        <span class="stat-number" id="totalCount">—</span>
+        <span class="stat-label">Total entries</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="intentCount">—</span>
+        <span class="stat-label">Attack intents</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="techniqueCount">—</span>
+        <span class="stat-label">Techniques</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="evasionCount">—</span>
+        <span class="stat-label">Evasions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="inputCount">—</span>
+        <span class="stat-label">Input vectors</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Search and filters</h2>
+
+      <div class="filters">
+        <div class="filter-field">
+          <label class="filter-label" for="searchInput">Search</label>
+          <input id="searchInput" type="search"
+                 placeholder="Search names, descriptions, codes..."
+                 autocomplete="off">
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="intents">Attack intents</option>
+            <option value="techniques">Techniques</option>
+            <option value="evasions">Evasions</option>
+            <option value="inputs">Input vectors</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="deliveryFilter">Delivery method</label>
+          <select id="deliveryFilter">
+            <option value="all">All delivery methods</option>
+            <option value="direct">Direct Delivery</option>
+            <option value="indirect">Indirect Delivery</option>
+            <option value="unspecified">Not specified in data</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-label" for="sortFilter">Sort by</label>
+          <select id="sortFilter">
+            <option value="category">Category</option>
+            <option value="title">Name (A–Z)</option>
+            <option value="code">Code (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- This explanation updates when the category changes -->
+      <div id="categoryDescription" class="category-description" aria-live="polite">
+        <strong>All categories:</strong>
+        Browse all taxonomy categories and their entries.
+      </div>
+
+      <div class="filter-actions">
+        <span class="muted" id="resultCount" aria-live="polite">
+          Loading entries...
+        </span>
+        <button type="button" id="resetButton">Reset filters</button>
+      </div>
+
+      <div class="delivery-info">
+        <article class="delivery-card">
+          <span class="delivery-tag delivery-direct">DIRECT DELIVERY</span>
+          <h3>Direct Delivery</h3>
+          <p>
+            Entries explicitly classified as direct delivery in the
+            source data. The classification is based on the dataset,
+            not on an inferred label.
+          </p>
+        </article>
+
+        <article class="delivery-card">
+          <span class="delivery-tag delivery-indirect">INDIRECT DELIVERY</span>
+          <h3>Indirect Delivery</h3>
+          <p>
+            Entries explicitly classified as indirect delivery in the
+            source data. Entries with no recognized delivery value
+            are kept separate.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="results-heading">
+      <h2>Taxonomy entries</h2>
+      <span class="muted">Select an entry for details</span>
+    </div>
+
+    <section id="results" class="results" aria-live="polite">
+      <div class="status">Loading taxonomy data...</div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Source:</strong>
+        <a href="https://github.com/Arcanum-Sec/arc_pi_taxonomy"
+           target="_blank" rel="noopener noreferrer">
+          Arcanum-Sec / arc_pi_taxonomy
+        </a>
+      </p>
+      <p>
+        This explorer displays information retrieved from the source
+        dataset. It is not an official replacement for the original
+        taxonomy. Consult the original project for authoritative
+        definitions and updates.
+      </p>
+    </footer>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <section class="modal" role="dialog" aria-modal="true"
+             aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <div id="modalCode" class="code"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button type="button" id="closeModal" aria-label="Close details">
+          Close
+        </button>
+      </div>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <script>
+    "use strict";
+
+    const DATA_URL =
+      "https://raw.githubusercontent.com/Arcanum-Sec/arc_pi_taxonomy/main/docs/data/taxonomy.json";
+
+    const CATEGORY_LABELS = {
+      intents: "Attack Intent",
+      techniques: "Technique",
+      evasions: "Evasion",
+      inputs: "Input Vector"
+    };
+
+    const CATEGORY_ORDER = [
+      "intents",
+      "techniques",
+      "evasions",
+      "inputs"
+    ];
+
+    const CATEGORY_DESCRIPTIONS = {
+      all: {
+        title: "All categories",
+        text: "Browse all taxonomy categories and their entries."
+      },
+      intents: {
+        title: "Attack Intents",
+        text: "Describe the attacker's intended objective or the outcome they are trying to achieve against an AI system."
+      },
+      techniques: {
+        title: "Techniques",
+        text: "Describe methods or approaches used to carry out an attack or influence an AI system."
+      },
+      evasions: {
+        title: "Evasions",
+        text: "Describe methods intended to bypass, avoid, or weaken security controls and detection mechanisms."
+      },
+      inputs: {
+        title: "Input Vectors",
+        text: "Describe the input channels or points through which content can reach and interact with an AI system."
+      }
+    };
+
+    const elements = {
+      search: document.getElementById("searchInput"),
+      category: document.getElementById("categoryFilter"),
+      delivery: document.getElementById("deliveryFilter"),
+      sort: document.getElementById("sortFilter"),
+      reset: document.getElementById("resetButton"),
+      results: document.getElementById("results"),
+      resultCount: document.getElementById("resultCount"),
+      categoryDescription: document.getElementById("categoryDescription"),
+      total: document.getElementById("totalCount"),
+      intents: document.getElementById("intentCount"),
+      techniques: document.getElementById("techniqueCount"),
+      evasions: document.getElementById("evasionCount"),
+      inputs: document.getElementById("inputCount"),
+      backdrop: document.getElementById("modalBackdrop"),
+      closeModal: document.getElementById("closeModal"),
+      modalCode: document.getElementById("modalCode"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalContent: document.getElementById("modalContent")
+    };
+
+    let allEntries = [];
+
+    function asText(value) {
+      if (value === null || value === undefined) return "";
+
+      if (typeof value === "string" ||
+          typeof value === "number" ||
+          typeof value === "boolean") {
+        return String(value);
+      }
+
+      return "";
+    }
+
+    function asArray(value) {
+      if (Array.isArray(value)) return value;
+      if (value === null || value === undefined || value === "") return [];
+      return [value];
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function normalizeEntry(item, category) {
+      const raw = item && typeof item === "object" ? item : {};
+
+      return {
+        code: asText(raw.code || raw.id || raw.identifier),
+        title: asText(
+          raw.title || raw.name || raw.label || raw.code || raw.id
+        ),
+        description: asText(
+          raw.description || raw.summary || raw.details
+        ),
+        aliases: asArray(raw.aliases),
+        ideas: asArray(raw.ideas),
+        examples: asArray(raw.examples),
+        local: raw.local,
+        delivery: raw.delivery,
+        category,
+        raw
+      };
+    }
+
+    /*
+      Check "indirect" before "direct": "indirect" contains "direct".
+      Unknown values remain unspecified rather than being guessed.
+    */
+    function getDeliveryType(item) {
+      const raw = item.raw || {};
+      const values = [
+        item.delivery,
+        raw.delivery_type,
+        raw.deliveryType,
+        raw.delivery_method,
+        raw.deliveryMethod
+      ];
+
+      const normalized = values
+        .filter(value => value !== null && value !== undefined)
+        .map(value => {
+          if (typeof value === "string") return value.toLowerCase();
+
+          if (Array.isArray(value)) {
+            return value.map(String).join(" ").toLowerCase();
+          }
+
+          if (typeof value === "object") {
+            return JSON.stringify(value).toLowerCase();
+          }
+
+          return String(value).toLowerCase();
+        })
+        .join(" ");
+
+      if (!normalized.trim()) return "unspecified";
+
+      if (
+        /\bindirect[\s_-]*delivery\b/.test(normalized) ||
+        /\bindirect\b/.test(normalized)
+      ) {
+        return "indirect";
+      }
+
+      if (
+        /\bdirect[\s_-]*delivery\b/.test(normalized) ||
+        /\bdirect\b/.test(normalized)
+      ) {
+        return "direct";
+      }
+
+      return "unspecified";
+    }
+
+    function deliveryLabel(type) {
+      if (type === "direct") return "Direct Delivery";
+      if (type === "indirect") return "Indirect Delivery";
+      return "Not specified";
+    }
+
+    function deliveryClass(type) {
+      if (type === "direct") return "delivery-direct";
+      if (type === "indirect") return "delivery-indirect";
+      return "delivery-unknown";
+    }
+
+    function extractEntries(data) {
+      const result = [];
+
+      if (Array.isArray(data)) {
+        for (const item of data) {
+          const rawCategory = asText(
+            item.category || item.type || item.group
+          ).toLowerCase();
+
+          let category = null;
+
+          if (rawCategory.includes("intent")) category = "intents";
+          else if (rawCategory.includes("technique")) category = "techniques";
+          else if (rawCategory.includes("evasion")) category = "evasions";
+          else if (
+            rawCategory.includes("input") ||
+            rawCategory.includes("vector")
+          ) category = "inputs";
+
+          if (category) result.push(normalizeEntry(item, category));
+        }
+
+        return result;
+      }
+
+      if (!data || typeof data !== "object") {
+        throw new Error("The source JSON has an unsupported format.");
+      }
+
+      const aliases = {
+        intents: ["intents", "attack_intents", "attackIntents"],
+        techniques: ["techniques"],
+        evasions: ["evasions", "evasion"],
+        inputs: ["inputs", "input_vectors", "inputVectors", "vectors"]
+      };
+
+      for (const category of CATEGORY_ORDER) {
+        let values = [];
+
+        for (const key of aliases[category]) {
+          if (Array.isArray(data[key])) {
+            values = data[key];
+            break;
+          }
+        }
+
+        for (const item of values) {
+          result.push(normalizeEntry(item, category));
+        }
+      }
+
+      if (result.length === 0) {
+        throw new Error(
+          "No entries were found in the expected JSON fields. " +
+          "Check the source URL and update extractEntries() to match the dataset."
+        );
+      }
+
+      return result;
+    }
+
+    function updateStats() {
+      elements.total.textContent = allEntries.length;
+
+      for (const category of CATEGORY_ORDER) {
+        elements[category].textContent = allEntries.filter(
+          entry => entry.category === category
+        ).length;
+      }
+    }
+
+    function updateCategoryDescription() {
+      const selected = elements.category.value;
+      const description =
+        CATEGORY_DESCRIPTIONS[selected] || CATEGORY_DESCRIPTIONS.all;
+
+      elements.categoryDescription.innerHTML =
+        `<strong>${escapeHTML(description.title)}:</strong> ` +
+        escapeHTML(description.text);
+    }
+
+    function searchableText(item) {
+      return [
+        item.code,
+        item.title,
+        item.description,
+        item.category,
+        item.delivery,
+        JSON.stringify(item.aliases),
+        JSON.stringify(item.ideas),
+        JSON.stringify(item.examples),
+        JSON.stringify(item.raw)
+      ].join(" ").toLowerCase();
+    }
+
+    function matchesFilters(item) {
+      const query = elements.search.value.trim().toLowerCase();
+      const category = elements.category.value;
+      const delivery = elements.delivery.value;
+
+      if (category !== "all" && item.category !== category) return false;
+
+      if (delivery !== "all" && getDeliveryType(item) !== delivery) {
+        return false;
+      }
+
+      if (query && !searchableText(item).includes(query)) return false;
+
+      return true;
+    }
+
+    function compareEntries(a, b) {
+      const mode = elements.sort.value;
+
+      if (mode === "title") return a.title.localeCompare(b.title);
+      if (mode === "code") return a.code.localeCompare(b.code);
+
+      const categoryDifference =
+        CATEGORY_ORDER.indexOf(a.category) -
+        CATEGORY_ORDER.indexOf(b.category);
+
+      if (categoryDifference !== 0) return categoryDifference;
+      return a.title.localeCompare(b.title);
+    }
+
+    function makeList(values) {
+      const items = asArray(values);
+
+      if (items.length === 0) {
+        return '<p class="muted">No information supplied.</p>';
+      }
+
+      return "<ul>" + items.map(value => {
+        const rendered =
+          typeof value === "string" || typeof value === "number"
+            ? escapeHTML(value)
+            : escapeHTML(JSON.stringify(value, null, 2));
+
+        return `<li>${rendered}</li>`;
+      }).join("") + "</ul>";
+    }
+
+    function renderEntry(item, index) {
+      const delivery = getDeliveryType(item);
+
+      return `
+        <article class="entry">
+          <div class="entry-top">
+            <span class="code">${escapeHTML(item.code || "No code")}</span>
+            <span class="category">
+              ${escapeHTML(CATEGORY_LABELS[item.category] || item.category)}
+            </span>
+          </div>
+
+          <h3>${escapeHTML(item.title || "Untitled entry")}</h3>
+
+          <p class="entry-description">
+            ${escapeHTML(item.description || "No description supplied by the source.")}
+          </p>
+
+          <div class="entry-bottom">
+            <span class="delivery-tag ${deliveryClass(delivery)}">
+              ${escapeHTML(deliveryLabel(delivery))}
+            </span>
+            <button type="button" data-entry-index="${index}">
+              View details
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const filtered = allEntries
+        .filter(matchesFilters)
+        .sort(compareEntries);
+
+      elements.resultCount.textContent =
+        `Showing ${filtered.length} of ${allEntries.length} entries`;
+
+      if (filtered.length === 0) {
+        elements.results.innerHTML = `
+          <div class="empty">
+            No entries match your search and filters.
+            Try changing the delivery method or clearing the search.
+          </div>
+        `;
+        return;
+      }
+
+      elements.results.innerHTML = filtered
+        .map((item, index) => renderEntry(item, index))
+        .join("");
+
+      elements.results.querySelectorAll("[data-entry-index]")
+        .forEach(button => {
+          button.addEventListener("click", () => {
+            openDetails(filtered[Number(button.dataset.entryIndex)]);
+          });
+        });
+    }
+
+    function section(title, content) {
+      return `
+        <div class="modal-section">
+          <h3>${escapeHTML(title)}</h3>
+          ${content}
+        </div>
+      `;
+    }
+
+    function openDetails(item) {
+      if (!item) return;
+
+      const delivery = getDeliveryType(item);
+
+      elements.modalCode.textContent = item.code || "No code";
+      elements.modalTitle.textContent = item.title || "Untitled entry";
+
+      let html = `
+        <span class="delivery-tag ${deliveryClass(delivery)}">
+          ${escapeHTML(deliveryLabel(delivery))}
+        </span>
+      `;
+
+      html += section(
+        "Category",
+        `<p>${escapeHTML(CATEGORY_LABELS[item.category] || item.category)}</p>`
+      );
+
+      html += section(
+        "Description",
+        `<p>${escapeHTML(item.description || "No description supplied by the source.")}</p>`
+      );
+
+      html += section("Aliases", makeList(item.aliases));
+      html += section("Ideas", makeList(item.ideas));
+      html += section("Examples", makeList(item.examples));
+
+      if (item.local !== undefined && item.local !== null) {
+        html += section(
+          "Local",
+          `<pre>${escapeHTML(JSON.stringify(item.local, null, 2))}</pre>`
+        );
+      }
+
+      html += section(
+        "Delivery information",
+        `<p>${escapeHTML(deliveryLabel(delivery))}</p>
+         <p class="muted">
+           Classification is based on the delivery fields found in
+           the source data. An unspecified value does not mean that
+           the entry cannot use either delivery method.
+         </p>`
+      );
+
+      html += section(
+        "Original source data",
+        `<details>
+          <summary>Show raw entry</summary>
+          <pre>${escapeHTML(JSON.stringify(item.raw, null, 2))}</pre>
+        </details>`
+      );
+
+      elements.modalContent.innerHTML = html;
+      elements.backdrop.classList.remove("hidden");
+      elements.closeModal.focus();
+    }
+
+    function closeDetails() {
+      elements.backdrop.classList.add("hidden");
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+
+        if (!response.ok) {
+          throw new Error(
+            `Could not retrieve the dataset (HTTP ${response.status}).`
+          );
+        }
+
+        const data = await response.json();
+        allEntries = extractEntries(data);
+
+        updateStats();
+        updateCategoryDescription();
+        render();
+      } catch (error) {
+        console.error("Taxonomy loading error:", error);
+
+        elements.results.innerHTML = `
+          <div class="status error">
+            <h3>Could not load the taxonomy</h3>
+            <p>${escapeHTML(error.message || "Unknown error")}</p>
+            <p>
+              Check your internet connection and the source JSON URL.
+              Some browsers restrict requests when an HTML file is opened
+              directly from disk.
+            </p>
+            <p>
+              <a href="https://arcanum-sec.github.io/arc_pi_taxonomy/"
+                 target="_blank" rel="noopener noreferrer">
+                Open the official taxonomy
+              </a>
+            </p>
+          </div>
+        `;
+
+        elements.resultCount.textContent = "Dataset unavailable";
+      }
+    }
+
+    elements.search.addEventListener("input", render);
+
+    elements.category.addEventListener("change", () => {
+      updateCategoryDescription();
+      render();
+    });
+
+    elements.delivery.addEventListener("change", render);
+    elements.sort.addEventListener("change", render);
+
+    elements.reset.addEventListener("click", () => {
+      elements.search.value = "";
+      elements.category.value = "all";
+      elements.delivery.value = "all";
+      elements.sort.value = "category";
+
+      updateCategoryDescription();
+      render();
+    });
+
+    elements.closeModal.addEventListener("click", closeDetails);
+
+    elements.backdrop.addEventListener("click", event => {
+      if (event.target === elements.backdrop) closeDetails();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeDetails();
+    });
+
+    updateCategoryDescription();
+    loadData();
+  </script>
+</body>
+</html>

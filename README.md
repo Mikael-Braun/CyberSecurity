@@ -1,4 +1,4 @@
-# Ethical Hacking Writeups & Cybersecurity
+# My Cybersecurity Path
 
 > A curated collection of writeups, scripts and notes about offensive/defensive security, CTFs and reverse engineering.  
 > Focused on reproducibility, clear documentation and responsible learning.
@@ -61,6 +61,9 @@ Each platform folder should include:
 
 - [HackThisSite Basic](./HackThisSite/Challenges/Basic/)  
 - [CyLab web challenges](./CyLab/WebExploitation/)
+
+### LLM Security  
+-[Arcanum Labs]()
 
 ### Reverse Engineering
 
