@@ -31,12 +31,13 @@ This repository holds writeups and tooling from various challenge platforms and 
 
 ## Included Platforms  
 
-- **HackThisSite**: Basic & Realistic missions  
+- **HackThisSite** : Basic & Realistic missions  
 - **CyLab** : CTF challenge writeups  
 - **Crackmes** : Binary analysis & Reverse engineering  
 - **CryptoHack** : Elliptic Curves, Modular Arithmetic, Symmetric/Asymmetric Cryptography
 - **BreachInTheCloud** : Cloud Security (Red Team)
 - **Vulnhub** : Virtual machines
+- **PortSwigger Academy** : Web LLM Attacks, API Testing
 
 ---
 
@@ -66,6 +67,10 @@ Each platform folder should include:
 
 - [Arcanum Labs](./Arcanum/)  
 - [PortSwigger Academy](./PortSwiggerAcademy/WebLLMAttacks/)
+
+### API Security
+
+- [PortSwigger Academy](./PortSwiggerAcademy/APITesting/)
 
 ### Reverse Engineering
 
