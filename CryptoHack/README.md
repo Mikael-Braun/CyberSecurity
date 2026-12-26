@@ -1,4 +1,4 @@
-# HackThisSite Web Security Training Platform
+# CryptoHack Crypto Security training Platform
 
 
 

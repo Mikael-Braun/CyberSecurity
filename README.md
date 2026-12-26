@@ -1,6 +1,6 @@
 # My Cybersecurity Path
 
-> A curated collection of writeups, scripts and notes about offensive/defensive security, CTFs and reverse engineering.  
+> A curated collection of writeups, scripts and notes about offensive/defensive security, CTFs and reverse engineering and other projects.  
 > Focused on reproducibility, clear documentation and responsible learning.
 
 ---
@@ -63,7 +63,8 @@ Each platform folder should include:
 - [CyLab web challenges](./CyLab/WebExploitation/)
 
 ### LLM Security  
--[Arcanum Labs]()
+-[Arcanum Labs](./Arcanum/)
+-[PortSwigger Academy](./)
 
 ### Reverse Engineering
 
