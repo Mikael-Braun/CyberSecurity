@@ -63,8 +63,9 @@ Each platform folder should include:
 - [CyLab web challenges](./CyLab/WebExploitation/)
 
 ### LLM Security  
--[Arcanum Labs](./Arcanum/)
--[PortSwigger Academy](./)
+
+- [Arcanum Labs](./Arcanum/)  
+- [PortSwigger Academy](./PortSwiggerAcademy/WebLLMAttacks/)
 
 ### Reverse Engineering
 
